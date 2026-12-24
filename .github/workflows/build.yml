@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,14 +19,19 @@ jobs:
           java-version: '21'
           distribution: temurin
 
-      - name: Build mod
+      - name: Setup Gradle
         run: |
-          wget https://services.gradle.org/distributions/gradle-8.12-bin.zip
-          unzip -q gradle-8.12-bin.zip
-          ./gradle-8.12/bin/gradle build
+          wget https://services.gradle.org/distributions/gradle-9.3.0-bin.zip
+          unzip -q gradle-9.3.0-bin.zip
+
+      - name: Build Bulbaysh Client
+        run: |
+          ./gradle-9.3.0/bin/gradle build --stacktrace
 
       - name: Upload JAR
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Bulbaysh-Client
           path: build/libs/*.jar
+          if-no-files-found: error
