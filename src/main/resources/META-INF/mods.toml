@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[61,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="bulbaysh"
+version="1.0.0"
+displayName="Bulbaysh Client"
+authors="AnderikYOUT"
+description='''
+Bulbaysh Client - Minecraft visual client.
+'''
