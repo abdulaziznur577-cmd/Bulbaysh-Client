@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.bulbaysh'
+version = '1.0.0'
+
+base {
+    archivesName = 'Bulbaysh-Client'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
